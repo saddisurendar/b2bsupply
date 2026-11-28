@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0065ed">
+  <title>Sign In · B2BSupply</title>
+  <link rel="stylesheet" href="/supplier-portal.css">
+  <script src="/supplier-portal.js" defer></script>
+</head>
+<body>
+  <section class="login-layout" id="login-view" hidden>
+    <aside class="welcome-panel">
+      <a class="brand" href="/login" aria-label="B2BSupply login"><img src="/logo.png" alt="B2BSupply"></a>
+      <div class="welcome-copy">
+        <p class="eyebrow">SUPPLIERS &amp; CUSTOMERS</p>
+        <h1>Your business.<br>Your orders.<br>One place.</h1>
+        <p>Send orders to your customers and keep every order in one place.</p>
+      </div>
+      <span class="welcome-footer">B2BSupply · Business made simpler</span>
+    </aside>
+    <main class="login-main">
+      <div class="login-card">
+        <p class="form-kicker">WELCOME BACK</p>
+        <h2 id="auth-heading">Sign in to B2BSupply</h2>
+        <p class="form-intro" id="auth-intro">Sign in to access your orders and invoices.</p>
+        <form id="supplier-register-form" hidden>
+          <label for="account-role">Register as</label>
+          <select id="account-role" name="role" required><option value="supplier">Supplier ? send orders to customers</option><option value="customer">Customer ? receive and view orders</option></select>
+          <label class="registration-label" for="business-name-input">Business name</label>
+          <input id="business-name-input" name="businessName" autocomplete="organization" placeholder="Enter your business name" maxlength="160" required>
+          <label class="registration-label" for="register-username">Username</label>
+          <input id="register-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Choose a username" minlength="3" maxlength="80" required>
+          <label class="registration-label" for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 12 characters" minlength="12" maxlength="256" required aria-describedby="password-guidance">
+          <p class="password-guidance" id="password-guidance">Use 12 or more characters.</p>
+          <label class="registration-label" for="confirm-password">Confirm password</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" minlength="12" maxlength="256" required>
+          <p class="form-message" id="register-message" role="alert" hidden></p>
+          <button class="primary-button" id="register-button" type="submit">Create account <span aria-hidden="true">&rarr;</span></button>
+          <p class="account-help">Already registered? <a href="/login">Sign in</a></p>
+        </form>
+        <form id="supplier-login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username" maxlength="80" required>
+          <div class="password-label"><label for="password">Password</label><button class="text-button" id="show-password" type="button" aria-controls="password" aria-pressed="false">Show password</button></div>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="256" required>
+          <p class="form-message" id="login-message" role="alert" hidden></p>
+          <button class="primary-button" id="sign-in" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="account-help" id="login-help-container"><span id="login-help">New to B2BSupply? <a href="/register">Create an account</a><br></span></p>
+      </div>
+      <footer>© 2026 B2BSupply</footer>
+    </main>
+  </section>
+  <section class="portal" id="portal-view" hidden>
+    <header class="portal-header"><a class="brand" href="/dashboard" aria-label="Account dashboard"><img src="/logo.png" alt="B2BSupply"></a><div class="portal-account"><span id="account-name"></span><button class="secondary-button" id="sign-out" type="button">Sign out</button></div></header>
+    <main class="portal-content">
+      <p class="form-kicker" id="dashboard-role">SUPPLIER DASHBOARD</p>
+      <h1 id="business-name">Your account</h1>
+      <div class="dashboard-toolbar"><p class="portal-intro" id="dashboard-intro">Your orders and invoices at a glance.</p><button class="primary-button new-order-button" type="button" id="new-order" hidden>New customer order</button></div>
+      <p id="portal-message" class="form-message" role="alert" hidden></p>
+      <section class="dashboard-summary" aria-label="Business summary">
+        <div class="summary-card"><span>Total orders</span><strong id="dashboard-order-count">0</strong></div>
+        <div class="summary-card"><span>Open orders</span><strong id="dashboard-open-count">0</strong></div>
+        <div class="summary-card"><span>Total invoices</span><strong id="dashboard-invoice-count">0</strong></div>
+        <div class="summary-card"><span>Invoice value</span><strong id="dashboard-invoice-value">₹0.00</strong></div>
+      </section>
+      <section class="order-composer" id="order-composer" hidden aria-labelledby="new-order-title">
+        <div class="composer-heading"><h2 id="new-order-title">Send a customer order</h2><button class="secondary-button" id="cancel-order" type="button">Cancel</button></div>
+        <form id="send-order-form">
+          <div class="composer-fields"><div><label for="order-customer">Customer</label><select id="order-customer" required><option value="">Select a registered customer</option></select></div><div><label for="order-date">Order date</label><input id="order-date" type="date" required></div></div>
+          <p class="password-guidance" id="customer-guidance">Customers appear here after registering a Customer account.</p>
+          <div class="table-scroll"><table class="order-items-table"><thead><tr><th>Item</th><th>Unit</th><th>Rate</th><th>Quantity</th><th>Tax %</th><th class="money">Amount</th><th>Action</th></tr></thead><tbody id="order-draft-lines"></tbody></table></div>
+          <button class="secondary-button" id="add-order-item" type="button">? Add item</button>
+          <div class="composer-fields order-extras"><div><label for="order-discount">Discount %</label><input id="order-discount" type="number" min="0" max="100" step="0.01" value="0"></div><div><label for="order-transport">Transport</label><input id="order-transport" type="number" min="0" step="0.01" value="0"></div><div><label for="order-misc">Miscellaneous</label><input id="order-misc" type="number" min="0" step="0.01" value="0"></div></div>
+          <div class="composer-footer"><strong>Total <span id="order-draft-total">?0.00</span></strong><button class="primary-button send-order-button" id="send-order" type="submit">Send order to customer</button></div>
+          <p class="form-message" id="order-message" role="alert" hidden></p>
+        </form>
+      </section>
+      <div class="portal-tabs" role="tablist" aria-label="Account records"><button id="orders-tab" role="tab" aria-selected="true" aria-controls="orders-panel" type="button">Orders <span id="order-count">0</span></button><button id="invoices-tab" role="tab" aria-selected="false" aria-controls="invoices-panel" tabindex="-1" type="button">Invoices <span id="invoice-count">0</span></button></div>
+      <section class="records-panel" id="orders-panel" role="tabpanel" aria-labelledby="orders-tab"><div class="table-scroll"><table><thead><tr><th>Order No</th><th>Date</th><th id="order-partner-heading">Customer</th><th>Items</th><th>Status</th><th class="money">Amount</th><th>Details</th></tr></thead><tbody id="supplier-orders"></tbody></table></div><p class="empty-state" id="orders-empty" hidden>No orders for your account yet.</p></section>
+      <section class="records-panel" id="invoices-panel" role="tabpanel" aria-labelledby="invoices-tab" hidden><div class="table-scroll"><table><thead><tr><th>Invoice No</th><th>Date</th><th>Reference</th><th class="money">Amount</th></tr></thead><tbody id="supplier-invoices"></tbody></table></div><p class="empty-state" id="invoices-empty" hidden>No invoices for your account yet.</p></section>
+    </main>
+  </section>
+  <dialog id="order-details" class="order-details"><div class="composer-heading"><h2 id="order-details-title">Order details</h2><button id="close-order-details" class="secondary-button" type="button">Close</button></div><div id="order-details-content"></div></dialog>
+  <p class="loading-message" id="loading-message" role="status">Opening your account…</p>
+</body>
+</html>

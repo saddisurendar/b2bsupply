@@ -1,0 +1,30 @@
+{
+  "name": "b2b-supply-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-account B2B supply ordering with PostgreSQL",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env boot.js",
+    "check": "node tools/check.cjs",
+    "test": "node --test tests/*.test.js",
+    "db:local": "node tools/local-postgres.cjs",
+    "db:migrate": "node --env-file-if-exists=.env database/migrate.js",
+    "db:import": "node tools/import-sqlite.cjs",
+    "db:rehearse": "node tools/rehearse-import.cjs",
+    "db:backup": "node --env-file-if-exists=.env tools/backup-postgres.cjs",
+    "db:restore": "node --env-file-if-exists=.env tools/restore-postgres.cjs",
+    "build:frontend": "node tools/build-frontend.cjs",
+    "deploy:check-staged": "node tools/check-staged.cjs",
+    "db:cloud-copy": "node tools/cloud-copy.cjs"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^18.7.0-beta.19"
+  },
+  "engines": {
+    "node": ">=24 <27"
+  }
+}

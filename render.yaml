@@ -1,0 +1,46 @@
+# Two-service template. Replace the backend hostname in the rewrite after Render assigns it.
+# No database is created here. Neon is configured separately.
+services:
+  - type: web
+    name: b2b-supplydesk-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOCAL_POSTGRES
+        value: "0"
+      - key: PGPOOL_MAX
+        value: "5"
+      - key: PGCONNECT_TIMEOUT_MS
+        value: "20000"
+      - key: PGSSLROOTCERT
+        value: system
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_PUBLIC_URL
+        sync: false
+  - type: web
+    name: b2b-supplydesk-web
+    runtime: static
+    buildCommand: npm run build:frontend
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: https://REPLACE-WITH-BACKEND.onrender.com/*
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-store
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer

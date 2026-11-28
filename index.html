@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4b1017">
+  <title>B2BSupply — Business Operations</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><a href="/supplier-dashboard" aria-label="B2BSupply home"><img class="brand-logo" src="/logo.png" alt="B2BSupply"></a></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-home><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Dashboard</button>
+        <button class="nav-item nav-toggle" id="stores-toggle" aria-expanded="false" aria-controls="stores-menu"><svg viewBox="0 0 24 24"><path d="M3 10h18l-1.5-6h-15L3 10Z"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg>Stores<svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-submenu" id="stores-menu" hidden><button class="nav-subheading" id="purchase-toggle" aria-expanded="false" aria-controls="purchase-pages"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM7 9h10M7 12h10M7 15h6"/></svg>Purchases<svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="page-links" id="purchase-pages" hidden><button class="page-link" id="purchase-grn" data-page="Goods Received Note" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16m-8 2v6m-3-3 3 3 3-3"/></svg>Goods Received Notes</button><button class="page-link" id="purchase-direct-issue" data-page="Direct Issue" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5H4v14h7m-2-7h11m-4-4 4 4-4 4"/></svg>Direct Issue</button></div><button class="nav-subheading" id="issues-toggle" type="button" aria-expanded="false" aria-controls="issues-pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2-5H5zM5 9v11h14V9m-9 11v-6h4v6"/></svg>Store<svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="page-links" id="issues-pages" hidden><button class="page-link" id="store-indent" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 11h8m-8 4h6"/></svg>Indent</button><button class="page-link" id="issue-create" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16m-11 5h7m-3-3 3 3-3 3"/></svg>Issues</button></div></div>
+        <button class="nav-item nav-toggle" id="reports-toggle" aria-expanded="false" aria-controls="reports-menu"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M17 6h3v3"/></svg>Reports<svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-submenu page-links" id="reports-menu" hidden><button class="page-link" id="report-orders" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l3 3v15H4V3zM8 9h8m-8 4h8m-8 4h5"/></svg>Purchase Orders</button><button class="page-link" id="report-invoices" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8m-8 4h8m-8 4h5"/></svg>Purchase Invoices</button><button class="page-link" id="report-grns" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16m-8 2v6m-3-3 3 3 3-3"/></svg>Goods Received Notes</button><button class="page-link" id="report-issues" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5H4v14h7m-2-7h11m-4-4 4 4-4 4"/></svg>Direct Issues</button></div>
+        <button class="nav-item nav-toggle" id="master-toggle" aria-expanded="false" aria-controls="master-menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 1.3v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-1.3l-.1.1a1.8 1.8 0 1 1-2.5-2.5l-.1-.1a1.8 1.8 0 0 0-1.3-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 1.3-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-1.3v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 1.3l.1-.1a1.8 1.8 0 1 1 2.5 2.5l.1.1a1.8 1.8 0 0 0 1.3 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-1.3 3Z"/></svg>Masters<svg class="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-submenu master-menu" id="master-menu" hidden></div>
+      </nav>
+      <div class="sidebar-bottom"><div class="profile"><div class="avatar">B2</div><div><div class="profile-name" id="workspace-business-name">B2BSupply</div><div class="profile-role">Supplier</div></div><button class="more" aria-label="Profile options">···</button></div></div>
+    </aside>
+    <main>
+      <div id="dashboard-content">
+      <header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb-current">Overview</b></div><div class="top-actions"><button class="text-link" id="workspace-sign-out" type="button">Sign out</button><span class="today" id="today"></span><button class="icon-button" id="notify" aria-label="Notifications"><span class="dot"></span><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button></div></header>
+      <section class="hero"><div class="hero-copy"><div class="eyebrow">TUESDAY · YOUR BUSINESS AT A GLANCE</div><h1 id="workspace-greeting">Welcome to your dashboard.</h1><p>Everything your team needs, all in one place.</p></div><button class="hero-cta" id="open-workspace">Open workspace <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></section>
+      <section><div class="section-head"><div><h2>Your workspace</h2><p>Manage your customer orders and business operations.</p></div><button class="text-link" id="customize">Customize view&nbsp; ↗</button></div>
+        <div class="module-grid">
+          <button class="module-card" data-module="Stores"><span class="module-top"><span class="module-icon"><svg viewBox="0 0 24 24"><path d="M3 10h18l-1.5-6h-15L3 10Z"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0"/></svg></span><span class="arrow">↗</span></span><h3>Stores</h3><p>Manage inventory, customer orders, and stock for your business.</p><span class="module-meta"><i class="mini-dot"></i>4 active stores</span></button>
+          <button class="module-card" data-module="Reports"><span class="module-top"><span class="module-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M17 6h3v3"/></svg></span><span class="arrow">↗</span></span><h3>Reports</h3><p>See performance insights and operational summaries at a glance.</p><span class="module-meta"><i class="mini-dot gold"></i>12 reports available</span></button>
+          <button class="module-card" data-module="Master"><span class="module-top"><span class="module-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 1-2.5 2.5 1.8 1.8 0 0 0-3 1.3 1.8 1.8 0 0 1-3.6 0 1.8 1.8 0 0 0-3-1.3A1.8 1.8 0 0 1 4.8 15a1.8 1.8 0 0 0-1.3-3 1.8 1.8 0 0 1 0-3.6 1.8 1.8 0 0 0 1.3-3 1.8 1.8 0 0 1 2.5-2.5 1.8 1.8 0 0 0 3-1.3 1.8 1.8 0 0 1 3.6 0 1.8 1.8 0 0 0 3 1.3A1.8 1.8 0 0 1 19.4 5a1.8 1.8 0 0 0 1.3 3 1.8 1.8 0 0 1 0 3.6 1.8 1.8 0 0 0-1.3 3Z"/></svg></span><span class="arrow">↗</span></span><h3>Master</h3><p>Set up teams, customers, and system preferences.</p><span class="module-meta"><i class="mini-dot blue"></i>Business settings</span></button>
+        </div>
+      </section>
+      <section class="lower-grid"><div class="panel"><div class="panel-heading"><h3>Recent activity</h3><span>Today</span></div><div class="activity"><div class="activity-row"><span class="activity-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/></svg></span><span class="activity-info">Stock count completed<small>Main Kitchen · by Jamie Lee</small></span><span class="activity-time">9:42 AM</span></div><div class="activity-row"><span class="activity-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg></span><span class="activity-info">Daily summary is ready<small>Operations report · 11 Nov</small></span><span class="activity-time">8:15 AM</span></div><div class="activity-row"><span class="activity-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/><circle cx="12" cy="8" r="2"/><circle cx="12" cy="16" r="2"/></svg></span><span class="activity-info">Customer details updated<small>Northstar Provisions · by you</small></span><span class="activity-time">Yesterday</span></div></div></div>
+        <div class="panel"><div class="panel-heading"><h3>Quick access</h3><span>Useful shortcuts</span></div><div class="quick-list"><button class="quick-link" data-module="Stores"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5"/></svg>New customer order</button><button class="quick-link" data-module="Reports"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>View daily report</button><button class="quick-link" data-module="Master"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 11h5M18.5 8.5v5"/></svg>Manage team</button><button class="quick-link" data-module="Master"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6"/></svg>Business settings</button></div></div></section>
+      <footer class="footer"><span>© 2026 B2BSupply</span><span>Supplier portal&nbsp; · &nbsp;v1.0</span></footer>
+      </div>
+      <section id="page-view" class="page-view" aria-live="polite"></section>
+    </main>
+  </div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/dashboard-session.js"></script><script src="/app.js"></script><script src="/order-request-ui.js"></script><script src="/supplier-connections-ui.js" defer></script>
+<script src="/receipt-confirmations-ui.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.postgres-data/
+*.db
+*.db-*
+*.log
+backup-before-postgresql/
+backups/
+
+# Deployment output and historical business data
+dist/
+backup*/
+before-*.json
+postgres-migration-report.json
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.pfx

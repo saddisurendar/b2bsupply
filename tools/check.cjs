@@ -1,0 +1,2 @@
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const directories=['.','database','tools','tests'];for(const dir of directories)for(const name of fs.readdirSync(dir).filter(n=>/\.(js|cjs)$/.test(n))){const result=spawnSync(process.execPath,['--check',path.join(dir,name)],{stdio:'inherit'});if(result.status)process.exit(result.status);}console.log('JavaScript syntax checks passed.');
