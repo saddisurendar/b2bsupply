@@ -7,7 +7,8 @@ const {restoreDatabase}=require('../tools/restore-postgres.cjs');
 test('PostgreSQL counters, rollback, decimal values and migration checks are safe',async()=>{
  const {server,db}=await testApplication();const second=new PostgresDatabase({...db.pool.options,max:3});
  try{
-  await migrate(db);assert.equal((await db.prepare('SELECT count(*) AS n FROM schema_migrations').get()).n,6);
+  await migrate(db);assert.equal((await db.prepare('SELECT count(*) AS n FROM schema_migrations').get()).n,7);
+  assert.equal((await db.prepare("SELECT count(*) AS n FROM pg_constraint c JOIN pg_namespace n ON n.oid=c.connamespace WHERE n.nspname=current_schema() AND c.contype='f' AND NOT c.condeferrable").get()).n,0);
   const numbers=await Promise.all(Array.from({length:30},(_,i)=>(i%2?db:second).nextNumber('concurrency-test')));
   assert.equal(new Set(numbers).size,30);assert.equal(Math.max(...numbers),30);
   await assert.rejects(db.transaction(async()=>{await db.prepare("INSERT INTO global_items(item_code,item_name,price) VALUES('ROLLBACK','Rollback item',1)").run();throw new Error('cancel');}),/cancel/);

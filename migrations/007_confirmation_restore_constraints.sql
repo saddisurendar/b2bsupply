@@ -1,0 +1,5 @@
+-- Receipt confirmations also participate in a full account-preserving restore.
+ALTER TABLE invoice_confirmations ALTER CONSTRAINT invoice_confirmations_customer_invoice_id_fkey DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE invoice_confirmations ALTER CONSTRAINT invoice_confirmations_purchase_order_id_fkey DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE invoice_confirmations ALTER CONSTRAINT invoice_confirmations_customer_account_id_fkey DEFERRABLE INITIALLY DEFERRED;
+ALTER TABLE invoice_confirmations ALTER CONSTRAINT invoice_confirmations_supplier_account_id_fkey DEFERRABLE INITIALLY DEFERRED;
